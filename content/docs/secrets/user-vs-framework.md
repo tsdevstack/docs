@@ -19,11 +19,11 @@ These are regenerated only on first run or if deleted. The framework preserves t
 
 ### JWT Keys
 
-When using authentication templates, the framework generates RSA key pairs:
+When using authentication templates, the framework generates a 3072-bit RSA key pair:
 
 - `JWT_PRIVATE_KEY_CURRENT` - For signing tokens
 - `JWT_PUBLIC_KEY_CURRENT` - For verifying tokens
-- Previous key versions for rotation support
+- `JWT_*_PREVIOUS` - The key before the last rotation (`rotate-jwt-key` or `infra:rotate-jwt-key`), so tokens it signed stay valid (see [Key rotation](/docs/authentication/jwt-tokens#key-rotation))
 
 These are preserved across regenerations, so existing tokens stay valid. They live in the auth service's scope, with `REFRESH_TOKEN_SECRET`, `BCRYPT_ROUNDS` and `ADMIN_EMAILS`. Only the auth service can read them, so only it can sign tokens.
 

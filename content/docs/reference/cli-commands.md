@@ -94,6 +94,14 @@ Creates:
 - `.secrets.user.json` - Your custom secrets (preserved across regeneration)
 - `.secrets.local.json` - Merged result used by docker-compose
 
+### `rotate-jwt-key`
+
+Replace the login token signing key in your local secrets (auth template). The current key becomes the previous key, which stays published, so tokens it signed stay valid until they expire. A new 3072-bit key becomes the current one. It asks before replacing; `--yes` skips the question. Restart the auth service afterwards: it reads its keys at start. For a cloud environment, use [`infra:rotate-jwt-key`](#infrarotate-jwt-key). See [Key rotation](/docs/authentication/jwt-tokens#key-rotation).
+
+```bash
+npx tsdevstack rotate-jwt-key [--yes]
+```
+
 ### `generate-docker-compose`
 
 Generate docker-compose.yml with injected secrets.
@@ -478,6 +486,21 @@ It saves the database's current contents first, so a restore can be undone by re
 | `--env <environment>` | Target environment |
 | `--file <name>` | The saved file, for example `auth-service/2026-11-14T12-30-00Z-removed.dump` |
 | `--confirm` | Skip the confirmation (required in CI) |
+
+### `infra:rotate-jwt-key`
+
+Replace the login token signing key in a cloud environment (auth template), in the auth service's secrets. The current key becomes the previous key, which stays published, so tokens it signed stay valid until they expire. A new 3072-bit key becomes the current one. Deploy the auth service afterwards: it reads its keys at start. For your local secrets, use [`rotate-jwt-key`](#rotate-jwt-key). See [Key rotation](/docs/authentication/jwt-tokens#key-rotation).
+
+```bash
+npx tsdevstack infra:rotate-jwt-key --env <environment> [--yes]
+```
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `--env <environment>` | Target environment |
+| `--yes` | Skip the confirmation (required in CI) |
 
 ### `infra:deploy-kong`
 

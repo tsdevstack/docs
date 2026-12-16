@@ -261,9 +261,10 @@ npx tsdevstack infra:deploy --env staging
 To change only a schedule, or a cron job's `timeout`, `cpu` or `memory`:
 
 ```bash
-npx tsdevstack infra:generate --env staging
 npx tsdevstack infra:deploy-schedulers --env staging
 ```
+
+It reads `infrastructure.json` itself, so there's no need to run `infra:generate` first.
 
 A cron job's run uses the image its service runs. When the service was never deployed, `infra:deploy-schedulers` stops and asks you to deploy it first.
 

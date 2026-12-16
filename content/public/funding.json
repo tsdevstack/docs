@@ -1,0 +1,213 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "gyorgy",
+    "email": "hello@tsdevstack.dev",
+    "description": "Senior full-stack engineer based in the Netherlands, with a background across frontend, mobile, backend and infrastructure. Creator and maintainer of tsdevstack.",
+    "webpageUrl": {
+      "url": "https://tsdevstack.dev"
+    }
+  },
+  "projects": [
+    {
+      "guid": "tsdevstack",
+      "name": "tsdevstack",
+      "description": "tsdevstack is an open source TypeScript Infrastructure-as-Framework. Developers write application code and one infrastructure.json, and the framework generates the Terraform, Docker setup, Kong gateway routes, CI/CD pipelines, secrets handling and observability. Two commands start the whole stack locally with Docker Compose: the gateway, PostgreSQL, Redis and every service with hot reload. The same configuration deploys to Google Cloud, AWS or Azure, and application code uses the same interfaces on every cloud. It also generates dashboards, ships open source Kong plugins, an MCP server with approval-gated log access, and agent skills.",
+      "webpageUrl": {
+        "url": "https://tsdevstack.dev"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tsdevstack/cli-core",
+        "wellKnown": "https://github.com/tsdevstack/cli-core/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": [
+        "typescript",
+        "framework",
+        "infrastructure-as-framework",
+        "terraform",
+        "kong",
+        "nestjs",
+        "cloud",
+        "devops",
+        "developer-tools",
+        "open-source"
+      ]
+    },
+    {
+      "guid": "nest-common",
+      "name": "tsdevstack nest-common",
+      "description": "The shared NestJS library of tsdevstack. It gives backend services authentication, secrets, Redis, observability, rate limiting, notifications, background jobs, service-to-service calls and database utilities, with the same interfaces on Google Cloud, AWS and Azure.",
+      "webpageUrl": {
+        "url": "https://tsdevstack.dev/docs/packages/nest-common"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tsdevstack/nest-common",
+        "wellKnown": "https://github.com/tsdevstack/nest-common/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": [
+        "typescript",
+        "nestjs",
+        "backend",
+        "library",
+        "cloud",
+        "observability"
+      ]
+    },
+    {
+      "guid": "mcp-server",
+      "name": "tsdevstack MCP server",
+      "description": "The Model Context Protocol server of the tsdevstack CLI. It exposes the framework's commands and project context as tools and resources, so AI coding agents can query a project's state, debug it and deploy it.",
+      "webpageUrl": {
+        "url": "https://tsdevstack.dev/docs/packages/cli-mcp"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tsdevstack/cli-mcp",
+        "wellKnown": "https://github.com/tsdevstack/cli-mcp/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["mcp", "ai-agents", "typescript", "developer-tools", "cli"]
+    },
+    {
+      "guid": "kong-plugins",
+      "name": "tsdevstack Kong plugins",
+      "description": "Six plugins for open source Kong 3.9, written for tsdevstack and usable in any Kong: API keys with per-key limits, public path prefixes, per-visitor rate limits for trusted servers, OpenTelemetry with parent-based sampling, removal of identity headers sent by a client, and a shared trust token for upstream requests. Published as a container image and as LuaRocks packages.",
+      "webpageUrl": {
+        "url": "https://tsdevstack.dev/docs/customization/kong-plugins"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tsdevstack/kong-plugins",
+        "wellKnown": "https://github.com/tsdevstack/kong-plugins/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": [
+        "kong",
+        "api-gateway",
+        "lua",
+        "plugins",
+        "rate-limiting",
+        "opentelemetry"
+      ]
+    },
+    {
+      "guid": "telemetry",
+      "name": "tsdevstack telemetry",
+      "description": "Tracing for tsdevstack services and Next.js frontends. One OpenTelemetry setup sends traces to Cloud Trace, X-Ray or Azure Monitor in the cloud and to Jaeger locally.",
+      "webpageUrl": {
+        "url": "https://tsdevstack.dev/docs/packages/telemetry"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tsdevstack/telemetry",
+        "wellKnown": "https://github.com/tsdevstack/telemetry/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": [
+        "opentelemetry",
+        "tracing",
+        "observability",
+        "typescript",
+        "nestjs",
+        "nextjs"
+      ]
+    },
+    {
+      "guid": "react-bot-detection",
+      "name": "tsdevstack react-bot-detection",
+      "description": "A React library for client-side bot detection, using behavioral analysis and honeypot fields. It has no dependencies beyond React, is safe for server-side rendering and is fully typed.",
+      "webpageUrl": {
+        "url": "https://tsdevstack.dev/docs/packages/react-bot-detection"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tsdevstack/react-bot-detection",
+        "wellKnown": "https://github.com/tsdevstack/react-bot-detection/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["react", "bot-detection", "forms", "typescript", "frontend"]
+    },
+    {
+      "guid": "agent-skills",
+      "name": "tsdevstack agent skills",
+      "description": "Agent skills for working in a tsdevstack app: running it locally, adding endpoints, database changes, secrets, messaging, storage, authentication and deploy troubleshooting. They are plain, vendor-neutral Agent Skills files that install into any supported coding agent.",
+      "webpageUrl": {
+        "url": "https://tsdevstack.dev/docs/features/agent-skills"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/tsdevstack/skills",
+        "wellKnown": "https://github.com/tsdevstack/skills/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "developer-tools",
+        "typescript",
+        "documentation"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Bank transfer in USD. Account details on request."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "development-100k",
+        "status": "active",
+        "name": "Maintenance, continuous development and improvement",
+        "description": "Pays for maintaining the Google Cloud, AWS and Azure targets, security updates, documentation, and planned work: WebSocket streaming through the gateway, post-quantum cryptography updates, support for more cloud providers, and more templates such as a payment integration.",
+        "amount": 100000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["bank"]
+      },
+      {
+        "guid": "development-50k",
+        "status": "active",
+        "name": "Maintenance and part of the planned work",
+        "description": "Pays for maintaining the Google Cloud, AWS and Azure targets, security updates and documentation, and for part of the planned work: WebSocket streaming through the gateway, post-quantum cryptography updates, support for more cloud providers, and more templates.",
+        "amount": 50000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["bank"]
+      },
+      {
+        "guid": "development-25k",
+        "status": "active",
+        "name": "Maintenance and a first piece of the planned work",
+        "description": "Pays for maintaining the Google Cloud, AWS and Azure targets, security updates and documentation, and for a first piece of the planned work, such as WebSocket streaming through the gateway.",
+        "amount": 25000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["bank"]
+      },
+      {
+        "guid": "maintenance-10k",
+        "status": "active",
+        "name": "Maintenance",
+        "description": "Pays for maintaining the Google Cloud, AWS and Azure targets, security updates and documentation.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["bank"]
+      },
+      {
+        "guid": "any-amount",
+        "status": "active",
+        "name": "Any amount",
+        "description": "Any amount helps to keep the project maintained.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["bank"]
+      }
+    ]
+  }
+}

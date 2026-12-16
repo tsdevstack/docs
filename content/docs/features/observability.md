@@ -122,6 +122,7 @@ Each request logs one entry when it ends, in the `HTTP` context. The message sum
 - Successful requests log at `info`.
 - Client errors (4xx) log at `warn`, with the error message in `reason` and no stack trace.
 - Server errors (5xx) log at `error`, with the stack trace.
+- A request refused before your handler runs is logged too, with the status it was answered with: one that fails the authentication or rate limit check, one for a route that doesn't exist, or one whose body can't be read. It has no `reason` field.
 - `/health` and `/metrics` log at `debug`. A failing probe logs at `warn`.
 - `correlationId` is Kong's request id (`X-Request-ID`), also returned to the client as `X-Correlation-ID`. Requests with a partner API key add `apiKeyId` and `apiKeyConsumer`.
 
@@ -206,15 +207,26 @@ The `MetricsService` provides Prometheus-compatible metrics using OpenTelemetry.
 
 ### Built-in metrics
 
-These metrics are automatically collected for all HTTP requests:
+These metrics are collected automatically:
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `http_request_duration_seconds` | Histogram | Request duration |
+| `http_request_duration_seconds` | Histogram | Request duration, in ranges from 5 ms to 10 s |
 | `http_requests_total` | Counter | Total request count |
-| `http_active_connections` | Gauge | Active connections |
+| `http_active_connections` | Gauge | Requests being handled right now |
+| `process_resident_memory_bytes` | Gauge | Memory the service's process uses |
 
-Metrics include labels: `method`, `route`, `status_code`
+Every service uses the same names. Prometheus tells the services apart by its `job` label, which is the service's name.
+
+**What is counted.** Every request the service answers, at the moment the answer is sent. That includes requests refused before your handler runs: one that fails the authentication or rate limit check, one for a route that doesn't exist, or one whose body can't be read. Health checks (`/health`) and metrics scrapes (`/metrics`) aren't counted.
+
+**Labels** on the duration and the count:
+
+| Label | Value |
+|-------|-------|
+| `method` | The HTTP method |
+| `route` | The route pattern (`/auth/v1/users/:id`), never the path itself. `unmatched` when no route matched: an unknown path, or a body that can't be read |
+| `status_code` | The status the request was answered with. `client_closed` when the client left before the answer |
 
 ### Accessing metrics
 
@@ -224,7 +236,18 @@ Each service exposes metrics at `/metrics`:
 curl http://localhost:3001/metrics
 ```
 
-Prometheus scrapes these endpoints automatically.
+Locally, Prometheus reads these endpoints automatically, and Grafana's "Services Dashboard" shows them.
+
+### Metrics in the cloud
+
+tsdevstack doesn't collect these metrics in the cloud. The [dashboards](/docs/features/traces-and-dashboards#dashboards) there use each cloud's own data.
+
+Every deployed service still serves `/metrics`, with the same names as locally, so you can build your own Grafana dashboard on it. Run a Prometheus-compatible collector inside the environment's private network, because the endpoint isn't reachable through the gateway. Let it read each service's `/metrics`, and point Grafana at it. The local dashboard's queries work there too: they group by Prometheus's `job` label.
+
+Two things to know:
+
+- On GCP and Azure, a service's instances share one address. Each read reaches one instance and gives that instance's numbers, not the service's total.
+- With `minInstances: 0`, regular reads count as requests and keep the service awake.
 
 ### Custom metrics
 
@@ -260,15 +283,17 @@ Available metric types:
 metrics.createCounter('name', { description: '...' });
 
 // Histogram - distribution of values
-metrics.createHistogram('name', { description: '...' });
+metrics.createHistogram('name', { description: '...', buckets: [10, 50, 100, 500] });
 
 // UpDownCounter - gauge-like metric
 metrics.createUpDownCounter('name', { description: '...' });
 ```
 
+A histogram sorts its values into ranges, so the ranges have to fit the values. Set their upper bounds with `buckets`. Without it, a histogram with `unit: 's'` gets ranges from 5 ms to 10 s, and any other gets OpenTelemetry's default ranges (0, 5, 10 up to 10000), which fit milliseconds.
+
 ## Tracing
 
-Each request gets one span around everything Nest does with it: guards, interceptors, the handler and the exception filter. It records the method, the route (`/auth/v1/users/:id`) and the status code. A 5xx response marks the span as an error; a 4xx is an answer, not a failure. Health checks and `/metrics` get no span.
+Each request gets one span around everything Nest does with it: guards, interceptors, the handler and the exception filter. It records the method, the route (`/auth/v1/users/:id`) and the status code. A request for a route that doesn't exist has no route, and its span is named by the method alone. A 5xx response marks the span as an error; a 4xx is an answer, not a failure. Health checks and `/metrics` get no span.
 
 The span continues the trace Kong started. Calls through generated clients carry the trace to the next service, and BullMQ jobs, messages and Prisma queries join it. Locally, open Jaeger at http://localhost:16686, pick a service and click **Find Traces**.
 

@@ -131,7 +131,11 @@ Status: "RegionalAllocationFailed"
 Message: "We do not have sufficient capacity for the requested compute size in this region."
 ```
 
-A quota request doesn't help here, and no API shows capacity ahead of time. Shortages usually pass within minutes, so `infra:deploy` waits 5 minutes and tries again, up to 3 times. Everything created before the failure stays in place. If capacity still isn't back:
+A quota request doesn't help here, and no API shows capacity ahead of time. Shortages usually pass within minutes, so `infra:deploy` waits 5 minutes and tries again, up to 3 times. Everything created before the failure stays in place.
+
+The database server can also report a shortage as `CapacityNotAvailable` ("Capacity is not available in this region/zone. Please retry after some time."). `infra:deploy` doesn't retry that one: it stops, and everything created before it stays in place.
+
+If capacity still isn't back, or the deploy stopped on `CapacityNotAvailable`:
 
 - Run `infra:deploy` again later. It continues where it stopped.
 - Pick another size for the resource that failed, for example `database.tier` in `infrastructure.json`. Capacity differs between sizes.

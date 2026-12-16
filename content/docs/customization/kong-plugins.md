@@ -4,7 +4,7 @@ Kong ships with a long list of bundled plugins (CORS, rate limiting, request siz
 
 ## The gateway image
 
-tsdevstack builds one Kong image, the same one locally and in every cloud environment. The generated Dockerfile starts from `kong:3.9.4`, the newest open-source Kong, and adds:
+tsdevstack builds one Kong image, the same one locally and in every cloud environment. The generated Dockerfile starts from `kong:3.9.4`, pinned by its digest, the newest open-source Kong, and adds:
 
 - the OIDC plugin (`oidc`) that validates JWTs, with nginx shared memory caches for the discovery document and the signing keys (fetched once and reused for 24 hours; a token signed with a key Kong has not seen yet triggers a refetch). A client's bad token (expired, signed with an old key, forged) gets a 401 and is logged at `info`, below Kong's `notice` level, so it doesn't show up as an error. If Kong can't fetch the discovery document or the signing keys, that is still logged as an error,
 - the framework plugins shipped with the CLI (see [below](#framework-plugins)),

@@ -63,7 +63,7 @@ Where you create the DNS records depends on your cloud provider:
 - **Azure** — Add the records in **Azure DNS**. Since your nameservers point to Azure DNS, it is the authoritative DNS for your domain. Go to [Azure Portal](https://portal.azure.com) > DNS zones > your domain > + Record set. `infra:destroy` deletes the zone with these records; it lists them first.
 
 :::tip
-Set up Resend domain verification alongside your [infrastructure DNS records](/docs/infrastructure/domain-setup#dns-records). You'll be adding DNS records for both at the same time, so doing them together avoids waiting for propagation twice.
+Set up Resend domain verification alongside your [infrastructure DNS records](/docs/infrastructure/domain-setup#dns-setup). You'll be adding DNS records for both at the same time, so doing them together avoids waiting for propagation twice.
 :::
 
 DNS propagation can take up to 48 hours, but usually completes within minutes.

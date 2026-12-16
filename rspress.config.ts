@@ -1,6 +1,5 @@
 import path from "node:path";
 import { defineConfig } from "@rspress/core";
-import { pluginSitemap } from "@rspress/plugin-sitemap";
 
 const SITE_URL = "https://tsdevstack.dev";
 const OG_IMAGE = `${SITE_URL}/favicon-180.png`;
@@ -18,7 +17,7 @@ export default defineConfig({
   // Emit llms.txt, llms-full.txt, and per-page .md so AI agents can consume the docs.
   llms: true,
   // Emit sitemap.xml; robots.txt (content/public) points crawlers to it.
-  plugins: [pluginSitemap({ siteUrl: SITE_URL })],
+  sitemap: { siteUrl: SITE_URL },
   head: [
     ["meta", { property: "og:site_name", content: "tsdevstack" }],
     ["meta", { property: "og:image", content: OG_IMAGE }],
@@ -144,6 +143,7 @@ export default defineConfig({
             { text: "Async Messaging", link: "/docs/features/async-messaging" },
             { text: "Scheduled Jobs", link: "/docs/features/scheduled-jobs" },
             { text: "MCP Server", link: "/docs/features/mcp-server" },
+            { text: "Agent Skills", link: "/docs/features/agent-skills" },
           ],
         },
         {
@@ -206,6 +206,10 @@ export default defineConfig({
             {
               text: "Compliance Readiness",
               link: "/docs/security/compliance-readiness",
+            },
+            {
+              text: "Cryptography",
+              link: "/docs/security/cryptography",
             },
           ],
         },
@@ -327,6 +331,7 @@ export default defineConfig({
         {
           text: "Releases",
           items: [
+            { text: "v0.15.0", link: "/docs/releases/v0.15.0" },
             { text: "v0.14.0", link: "/docs/releases/v0.14.0" },
             { text: "v0.13.0", link: "/docs/releases/v0.13.0" },
             { text: "v0.12.0", link: "/docs/releases/v0.12.0" },

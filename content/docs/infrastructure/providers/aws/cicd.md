@@ -90,12 +90,6 @@ Use a single inline policy to cover all services needed for deployment.
       "Resource": "*"
     },
     {
-      "Sid": "DynamoDBTerraformLocking",
-      "Effect": "Allow",
-      "Action": "dynamodb:*",
-      "Resource": "*"
-    },
-    {
       "Sid": "SecretsManager",
       "Effect": "Allow",
       "Action": "secretsmanager:*",

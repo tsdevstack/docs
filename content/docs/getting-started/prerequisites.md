@@ -34,7 +34,7 @@ Terraform is required for deploying to cloud environments.
 
 ```bash
 terraform --version
-# Terraform v1.9.x or higher
+# Terraform v1.10 or higher
 ```
 
 [Install Terraform](https://developer.hashicorp.com/terraform/install)
